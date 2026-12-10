@@ -139,6 +139,10 @@ export default function ClipAnnotationSpectrogram({
           null ? (
           <SelectedSoundEventAnnotation
             soundEventAnnotation={annotationState.selectedAnnotation}
+            recording={data.clip.recording}
+            speed={audio.speed}
+            spectrogramSettings={spectrogramSettings.settings}
+            onPlayBox={audio.pause}
           />
         ) : (
           <Empty>

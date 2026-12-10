@@ -18,6 +18,9 @@ export default function SelectedSoundEventAnnotation({
   onUpdateSoundEventAnnotationNote,
   onDeleteSoundEventAnnotationNote,
   onCreateTag,
+  canPlayBox,
+  isPlayingBox,
+  onTogglePlayBox,
   ...props
 }: {
   soundEventAnnotation: SoundEventAnnotation;
@@ -27,6 +30,9 @@ export default function SelectedSoundEventAnnotation({
   onUpdateSoundEventAnnotationNote?: (note: Note, data: NoteUpdate) => void;
   onDeleteSoundEventAnnotationNote?: (note: Note) => void;
   onCreateTag?: (tag: Tag) => void;
+  canPlayBox?: boolean;
+  isPlayingBox?: boolean;
+  onTogglePlayBox?: () => void;
 } & Omit<
   Parameters<typeof SoundEventAnnotationTags>[0],
   "soundEventAnnotation"
@@ -36,6 +42,9 @@ export default function SelectedSoundEventAnnotation({
       <Card className="grow">
         <SoundEventAnnotationDetails
           soundEventAnnotation={soundEventAnnotation}
+          canPlayBox={canPlayBox}
+          isPlayingBox={isPlayingBox}
+          onTogglePlayBox={onTogglePlayBox}
         />
       </Card>
       <Card className="grow">

@@ -2,7 +2,7 @@
 
 from whombat.api.annotation_projects import annotation_projects
 from whombat.api.annotation_tasks import annotation_tasks
-from whombat.api.audio import load_audio, load_clip_bytes
+from whombat.api.audio import load_audio, load_box_audio, load_clip_bytes
 from whombat.api.clip_annotations import clip_annotations
 from whombat.api.clip_evaluations import clip_evaluations
 from whombat.api.clip_predictions import clip_predictions
@@ -42,6 +42,7 @@ __all__ = [
     "find_tag",
     "find_tag_value",
     "load_audio",
+    "load_box_audio",
     "load_clip_bytes",
     "model_runs",
     "notes",

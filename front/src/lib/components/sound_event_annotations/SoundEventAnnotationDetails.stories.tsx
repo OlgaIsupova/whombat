@@ -43,3 +43,12 @@ export const Primary: Story = {
     },
   },
 };
+
+export const WithPlayBox: Story = {
+  args: {
+    soundEventAnnotation: base,
+    canPlayBox: true,
+    isPlayingBox: false,
+    onTogglePlayBox: () => {},
+  },
+};
