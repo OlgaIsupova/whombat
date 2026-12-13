@@ -1,6 +1,6 @@
 # -*- mode: python ; coding: utf-8 -*-
 # vi: ft=python
-from PyInstaller.utils.hooks import copy_metadata
+from PyInstaller.utils.hooks import collect_submodules, copy_metadata
 
 datas = [
     ("back/src/whombat/migrations", "whombat/migrations"),
@@ -22,14 +22,8 @@ a = Analysis(
         "colorama",
         "logging.config",
         "passlib.handlers.bcrypt",
-        "rasterio",
-        "rasterio.sample",
-        "rasterio._shim",
-        "rasterio.control",
-        "rasterio.crs",
-        "rasterio.vrt",
-        "rasterio._features",
-    ],
+    ]
+    + collect_submodules("rasterio"),
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
